@@ -33,6 +33,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Check out the branch tip, not the commit that triggered the run. A run that waited
+          # in the concurrency queue would otherwise miss the result.json the previous run just
+          # saved and post the same thing again (double posts on 2026-11-26 and 2026-11-28).
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v7
         with:
