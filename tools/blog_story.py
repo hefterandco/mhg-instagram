@@ -155,6 +155,13 @@ def slug(url: str) -> str:
     return urllib.parse.urlparse(url).path.rstrip("/").split("/")[-1]
 
 
+def sticker_link(url: str) -> str:
+    """The link to paste into the Story's link sticker. The tags let Google Analytics
+    show which Story sent each visit (the site keeps only these utm_ tags)."""
+    tags = urllib.parse.urlencode({"utm_source": "instagram", "utm_medium": "story", "utm_campaign": slug(url)})
+    return f"{url.split('?')[0]}?{tags}"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true")
@@ -168,6 +175,7 @@ def main() -> int:
     if args.url:
         out = render(post_info(args.url), OUT_DIR / f"{slug(args.url)}.jpg")
         print(f"[card] {out.relative_to(ROOT)}  <- {args.url}")
+        print(f"[sticker] {sticker_link(args.url)}")
         return 0
 
     new = [u for u in blog_urls() if u not in seen]
@@ -183,6 +191,7 @@ def main() -> int:
             info = post_info(u)
             out = render(info, OUT_DIR / f"{slug(u)}.jpg")
             print(f"[card] {out.relative_to(ROOT)}  <- {info['title']}  ({u})")
+            print(f"[sticker] {sticker_link(u)}")
     if not args.dry_run:
         SEEN.write_text(json.dumps(seen + new, indent=1) + "\n")
     return 0
