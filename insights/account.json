@@ -1,4 +1,17 @@
 {
+ "audience": {
+  "data": {
+   "engaged": {
+    "age": null,
+    "city": null
+   },
+   "followers": {
+    "age": null,
+    "city": null
+   }
+  },
+  "date": "2026-12-02"
+ },
  "days": {
   "2026-10-29": {
    "accounts_engaged": 0,
@@ -444,5 +457,5 @@
   "2026-12-01": 54,
   "2026-12-02": 54
  },
- "updated_at": "2026-12-02T18:19:16.326316+00:00"
+ "updated_at": "2026-12-02T19:48:21.772517+00:00"
 }
