@@ -2,7 +2,8 @@
 """Reads Instagram results back into the repo so we can see what's working.
 
 Writes three files under insights/ (see insights/README.md):
-  account.json  follower count per day, plus account reach/views/engagement per day
+  account.json  follower count per day, plus account reach/views/engagement per day,
+                and "audience": where followers and engaged viewers are (city, age), once a day
   posts.json    every feed post and Reel on the account, with its latest numbers
   stories.json  every Story caught while it was live (Meta deletes Story numbers after 24h)
 
@@ -55,6 +56,12 @@ FRESH_DAYS = 30
 SETTLE_HOURS = 48
 # Re-read this many finished days of account numbers each run, to pick up Meta's late data.
 ACCOUNT_LOOKBACK_DAYS = 3
+
+# Audience breakdowns (metric_type=total_value, period=lifetime). Meta only returns these
+# once the account has 100+ followers / 100+ engaged accounts; until then they stay null.
+AUDIENCE_METRICS = {"followers": "follower_demographics", "engaged": "engaged_audience_demographics"}
+AUDIENCE_BREAKDOWNS = ["city", "age"]
+AUDIENCE_TIMEFRAME = "this_month"  # engaged_audience_demographics requires one
 
 # Error codes meaning "this token isn't allowed to read insights".
 PERMISSION_CODES = {10, 200}
@@ -237,6 +244,37 @@ def collect_account(now: dt.datetime, account: dict, can_insight: bool) -> tuple
     return account, can_insight
 
 
+def collect_audience(now: dt.datetime, account: dict, user_id: str) -> dict:
+    """Once a day, record where followers and engaged viewers are. Never fails the run:
+    anything Meta won't give us (under 100 followers, missing permission) is stored as null."""
+    today = now.astimezone(LOCAL_TZ).date().isoformat()
+    aud = account.setdefault("audience", {})
+    if aud.get("date") == today and any(v for g in aud.get("data", {}).values() for v in g.values()):
+        return account
+    data = {}
+    for key, metric in AUDIENCE_METRICS.items():
+        data[key] = {}
+        for bd in AUDIENCE_BREAKDOWNS:
+            params = {"metric": metric, "metric_type": "total_value", "period": "lifetime", "breakdown": bd}
+            if key == "engaged":
+                params["timeframe"] = AUDIENCE_TIMEFRAME
+            try:
+                rows = api("GET", f"{user_id}/insights", params).get("data", [])
+                results = {}
+                for r in rows:
+                    for b in (r.get("total_value") or {}).get("breakdowns", []):
+                        for res in b.get("results", []):
+                            dims = res.get("dimension_values") or ["?"]
+                            results[", ".join(dims)] = res.get("value")
+                data[key][bd] = dict(sorted(results.items(), key=lambda kv: -(kv[1] or 0))) or None
+            except ApiError as e:
+                if e.code == 190:
+                    raise
+                data[key][bd] = None
+    aud.update({"date": today, "data": data})
+    return account
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -257,6 +295,9 @@ def main() -> int:
     can = True
     try:
         account, can = collect_account(now, load("account.json", {}), can)
+        if can:
+            me_id = api("GET", "me", {"fields": "user_id"}).get("user_id")
+            account = collect_audience(now, account, me_id)
         posts, can = collect_posts(now, load("posts.json", {}), can)
         stories, can = collect_stories(now, load("stories.json", {}), can)
     except ApiError as e:
