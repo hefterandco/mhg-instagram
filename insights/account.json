@@ -514,7 +514,7 @@
    "reach": 39,
    "saves": 0,
    "shares": 1,
-   "total_interactions": 3,
+   "total_interactions": 2,
    "views": 134
   },
   "2026-12-09": {
@@ -525,7 +525,7 @@
    "reach": 85,
    "saves": 0,
    "shares": 2,
-   "total_interactions": 6,
+   "total_interactions": 4,
    "views": 259
   },
   "2026-12-10": {
@@ -536,7 +536,7 @@
    "reach": 110,
    "saves": 0,
    "shares": 1,
-   "total_interactions": 4,
+   "total_interactions": 3,
    "views": 216
   }
  },
@@ -625,7 +625,7 @@
   "2026-12-08": 64,
   "2026-12-09": 66,
   "2026-12-10": 66,
-  "2026-12-11": 66
+  "2026-12-11": 67
  },
- "updated_at": "2026-12-11T16:49:20.284475+00:00"
+ "updated_at": "2026-12-11T22:34:13.136605+00:00"
 }
