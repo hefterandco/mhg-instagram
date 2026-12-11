@@ -7,48 +7,49 @@
    },
    "followers": {
     "age": {
-     "18-24": 26,
+     "18-24": 24,
      "25-34": 23,
-     "35-44": 24,
+     "35-44": 26,
      "45-54": 17,
      "55-64": 7,
      "65+": 4
     },
     "city": {
      "Athens, Georgia": 1,
-     "Avon, Connecticut": 1,
      "Bethany, Connecticut": 1,
      "Bloomington, Indiana": 2,
      "Boston, Massachusetts": 1,
-     "Bridgeport, Connecticut": 4,
+     "Bridgeport, Connecticut": 6,
      "Canberra, Australian Capital Territory": 1,
-     "Canterbury, Connecticut": 1,
      "Closter, New Jersey": 2,
      "Columbus, Ohio": 1,
+     "Delray Beach, Florida": 1,
      "Demarest, New Jersey": 1,
      "Easton, Connecticut": 2,
+     "Elon, North Carolina": 1,
      "Fairfield, Connecticut": 23,
+     "Farmington, Connecticut": 1,
      "Gold Coast, Queensland": 1,
-     "Goole, England": 1,
      "Greenwich, Connecticut": 3,
+     "Haworth, New Jersey": 1,
      "Hemel Hempstead, England": 2,
      "Islamabad, Islamabad Capital Territory": 1,
-     "Lahore, Punjab": 1,
      "Melbourne, Victoria": 2,
+     "Middletown, Connecticut": 1,
      "Milford, Connecticut": 2,
      "Natick, Massachusetts": 2,
      "New Canaan, Connecticut": 2,
+     "New Hyde Park, New York": 1,
      "New Milford, Connecticut": 1,
      "New York, New York": 3,
-     "Noank, Connecticut": 1,
      "Northborough, Massachusetts": 1,
+     "Northvale, New Jersey": 1,
      "Norwalk, Connecticut": 2,
      "Oldham, England": 1,
-     "Orange, Connecticut": 1,
      "Oxford, Connecticut": 1,
      "Palm Springs, California": 1,
      "Perth, Western Australia": 1,
-     "Pickering, Ontario": 1,
+     "Pleasant Grove, Utah": 1,
      "Randolph, New Jersey": 1,
      "River Vale, New Jersey": 1,
      "Shelton, Connecticut": 2,
@@ -57,13 +58,12 @@
      "Trumbull, Connecticut": 4,
      "Uxbridge, England": 1,
      "Wallingford, Connecticut": 2,
-     "Westport, Connecticut": 1,
      "Wilton, Connecticut": 2,
      "Yonkers, New York": 1
     }
    }
   },
-  "date": "2026-12-10"
+  "date": "2026-12-11"
  },
  "days": {
   "2026-10-29": {
@@ -527,6 +527,17 @@
    "shares": 2,
    "total_interactions": 6,
    "views": 259
+  },
+  "2026-12-10": {
+   "accounts_engaged": 3,
+   "comments": 0,
+   "likes": 2,
+   "profile_links_taps": 0,
+   "reach": 110,
+   "saves": 0,
+   "shares": 1,
+   "total_interactions": 4,
+   "views": 214
   }
  },
  "followers": {
@@ -569,7 +580,8 @@
   "2026-12-07": 98,
   "2026-12-08": 101,
   "2026-12-09": 101,
-  "2026-12-10": 102
+  "2026-12-10": 102,
+  "2026-12-11": 102
  },
  "insights_permission": true,
  "media_count": {
@@ -612,7 +624,8 @@
   "2026-12-07": 63,
   "2026-12-08": 64,
   "2026-12-09": 66,
-  "2026-12-10": 66
+  "2026-12-10": 66,
+  "2026-12-11": 66
  },
- "updated_at": "2026-12-11T00:34:11.287762+00:00"
+ "updated_at": "2026-12-11T06:04:11.647691+00:00"
 }
