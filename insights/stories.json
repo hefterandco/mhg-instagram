@@ -27,14 +27,14 @@
  },
  "17885405013631255": {
   "file": null,
-  "insights_at": "2026-12-12T04:04:18.765215+00:00",
+  "insights_at": "2026-12-12T07:50:34.030089+00:00",
   "metrics": {
    "follows": 0,
    "profile_visits": 0,
-   "reach": 48,
+   "reach": 51,
    "shares": 1,
    "total_interactions": 1,
-   "views": 63
+   "views": 69
   },
   "posted_at": "2026-12-11T16:16:19+00:00"
  },
@@ -92,27 +92,27 @@
  },
  "17968770381216121": {
   "file": null,
-  "insights_at": "2026-12-12T04:04:18.765215+00:00",
+  "insights_at": "2026-12-12T07:50:34.030089+00:00",
   "metrics": {
    "follows": 0,
    "profile_visits": 0,
-   "reach": 18,
+   "reach": 20,
    "shares": 0,
    "total_interactions": 0,
-   "views": 24
+   "views": 26
   },
   "posted_at": "2026-12-11T16:14:47+00:00"
  },
  "17977329474189765": {
   "file": null,
-  "insights_at": "2026-12-12T04:04:18.765215+00:00",
+  "insights_at": "2026-12-12T07:50:34.030089+00:00",
   "metrics": {
    "follows": 0,
    "profile_visits": 0,
-   "reach": 58,
+   "reach": 60,
    "shares": 1,
    "total_interactions": 1,
-   "views": 78
+   "views": 80
   },
   "posted_at": "2026-12-11T16:13:50+00:00"
  },
@@ -131,14 +131,14 @@
  },
  "17999348417844676": {
   "file": null,
-  "insights_at": "2026-12-12T04:04:18.765215+00:00",
+  "insights_at": "2026-12-12T07:50:34.030089+00:00",
   "metrics": {
    "follows": 0,
    "profile_visits": 0,
-   "reach": 21,
+   "reach": 22,
    "shares": 0,
    "total_interactions": 1,
-   "views": 49
+   "views": 50
   },
   "posted_at": "2026-12-11T16:07:18+00:00"
  },
@@ -365,14 +365,14 @@
  },
  "18161264887454592": {
   "file": null,
-  "insights_at": "2026-12-12T04:04:18.765215+00:00",
+  "insights_at": "2026-12-12T07:50:34.030089+00:00",
   "metrics": {
    "follows": 0,
    "profile_visits": 0,
-   "reach": 54,
+   "reach": 56,
    "shares": 1,
    "total_interactions": 1,
-   "views": 78
+   "views": 81
   },
   "posted_at": "2026-12-11T16:09:18+00:00"
  },
