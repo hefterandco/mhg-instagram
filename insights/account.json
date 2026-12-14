@@ -540,37 +540,37 @@
    "views": 216
   },
   "2026-12-11": {
-   "accounts_engaged": null,
+   "accounts_engaged": 6,
    "comments": 0,
    "likes": 5,
-   "profile_links_taps": null,
-   "reach": null,
-   "saves": null,
+   "profile_links_taps": 0,
+   "reach": 69,
+   "saves": 0,
    "shares": 3,
-   "total_interactions": null,
-   "views": null
+   "total_interactions": 8,
+   "views": 467
   },
   "2026-12-12": {
-   "accounts_engaged": null,
-   "comments": null,
-   "likes": null,
+   "accounts_engaged": 1,
+   "comments": 0,
+   "likes": 1,
    "profile_links_taps": 0,
-   "reach": null,
-   "saves": null,
+   "reach": 27,
+   "saves": 0,
    "shares": 0,
-   "total_interactions": null,
-   "views": null
+   "total_interactions": 1,
+   "views": 112
   },
   "2026-12-13": {
-   "accounts_engaged": null,
+   "accounts_engaged": 0,
    "comments": 0,
-   "likes": null,
-   "profile_links_taps": null,
-   "reach": null,
-   "saves": null,
+   "likes": 0,
+   "profile_links_taps": 0,
+   "reach": 3,
+   "saves": 0,
    "shares": 0,
    "total_interactions": 0,
-   "views": null
+   "views": 5
   }
  },
  "followers": {
@@ -666,5 +666,5 @@
   "2026-12-13": 67,
   "2026-12-14": 67
  },
- "updated_at": "2026-12-14T05:49:10.327370+00:00"
+ "updated_at": "2026-12-14T09:41:10.202607+00:00"
 }
