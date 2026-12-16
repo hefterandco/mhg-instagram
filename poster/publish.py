@@ -200,6 +200,9 @@ def create_container(params: dict) -> str:
     try:
         return api("POST", f"{IG_USER_ID}/media", params)["id"]
     except ApiError as e:
+        if "collaborators" in params and "collaborat" in str(e).lower():
+            print(f"::warning::Instagram rejected collaborators {params['collaborators']} ({e}); posting without the collab invite.")
+            return create_container({k: v for k, v in params.items() if k != "collaborators"})
         if "location_id" not in params or "location" not in str(e).lower():
             raise
         print(f"::warning::Instagram rejected location_id {params['location_id']} ({e}); posting without a location.")
@@ -215,6 +218,9 @@ def publish(folder: Path, post: dict) -> dict:
     location = post.get("location_id", DEFAULT_LOCATION_ID)
     if location:
         extra["location_id"] = str(location)
+    if post.get("collaborators"):
+        # Up to 3 usernames; each gets a collab invite and the post shows on their grid once they accept.
+        extra["collaborators"] = json.dumps(post["collaborators"][:3])
     if post.get("reel"):
         container = publish_reel(folder, post, extra)
         media_id = api("POST", f"{IG_USER_ID}/media_publish", {"creation_id": container})["id"]
