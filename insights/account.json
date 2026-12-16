@@ -16,29 +16,32 @@
     },
     "city": {
      "Athens, Georgia": 1,
-     "Avon, Connecticut": 1,
      "Berlin, Connecticut": 1,
+     "Bethany, Connecticut": 1,
      "Bloomington, Indiana": 2,
-     "Boston, Massachusetts": 1,
      "Bridgeport, Connecticut": 7,
+     "Canberra, Australian Capital Territory": 1,
+     "Canterbury, Connecticut": 1,
      "Closter, New Jersey": 2,
      "Columbus, Ohio": 1,
-     "Delray Beach, Florida": 1,
      "Demarest, New Jersey": 1,
      "Easton, Connecticut": 2,
      "Elizabethtown, Kentucky": 1,
      "Elon, North Carolina": 1,
      "Fairfield, Connecticut": 22,
+     "Farmington, Connecticut": 1,
      "Gold Coast, Queensland": 1,
      "Greenwich, Connecticut": 2,
      "Haworth, New Jersey": 1,
      "Hemel Hempstead, England": 2,
      "Islamabad, Islamabad Capital Territory": 1,
+     "Lahore, Punjab": 1,
      "Melbourne, Victoria": 2,
      "Middletown, Connecticut": 1,
      "Milford, Connecticut": 2,
      "Natick, Massachusetts": 2,
      "New Canaan, Connecticut": 2,
+     "New Hyde Park, New York": 1,
      "New Milford, Connecticut": 1,
      "New York, New York": 4,
      "Northborough, Massachusetts": 1,
@@ -47,23 +50,20 @@
      "Oldham, England": 1,
      "Orange, Connecticut": 1,
      "Palm Springs, California": 1,
-     "Perth, Western Australia": 1,
      "Pickering, Ontario": 1,
      "Pleasant Grove, Utah": 1,
      "Randolph, New Jersey": 1,
-     "River Vale, New Jersey": 1,
      "Shelton, Connecticut": 2,
      "Stratford, Connecticut": 2,
      "Trumbull, Connecticut": 4,
      "Union Park, Florida": 1,
      "Wallingford, Connecticut": 2,
-     "Wilton, Connecticut": 2,
-     "Worcester, Massachusetts": 1,
-     "Yonkers, New York": 1
+     "Westport, Connecticut": 1,
+     "Wilton, Connecticut": 2
     }
    }
   },
-  "date": "2026-12-15"
+  "date": "2026-12-16"
  },
  "days": {
   "2026-10-29": {
@@ -582,6 +582,17 @@
    "shares": 0,
    "total_interactions": 0,
    "views": 36
+  },
+  "2026-12-15": {
+   "accounts_engaged": 1,
+   "comments": 0,
+   "likes": 1,
+   "profile_links_taps": 0,
+   "reach": 33,
+   "saves": 0,
+   "shares": 0,
+   "total_interactions": 1,
+   "views": 84
   }
  },
  "followers": {
@@ -629,7 +640,8 @@
   "2026-12-12": 105,
   "2026-12-13": 104,
   "2026-12-14": 104,
-  "2026-12-15": 104
+  "2026-12-15": 104,
+  "2026-12-16": 104
  },
  "insights_permission": true,
  "media_count": {
@@ -677,7 +689,8 @@
   "2026-12-12": 67,
   "2026-12-13": 67,
   "2026-12-14": 68,
-  "2026-12-15": 68
+  "2026-12-15": 68,
+  "2026-12-16": 69
  },
- "updated_at": "2026-12-15T23:34:09.823484+00:00"
+ "updated_at": "2026-12-16T05:04:11.131188+00:00"
 }
