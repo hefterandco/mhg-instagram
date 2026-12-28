@@ -9,26 +9,29 @@
     "age": {
      "18-24": 26,
      "25-34": 25,
-     "35-44": 28,
+     "35-44": 29,
      "45-54": 19,
      "55-64": 8,
      "65+": 4
     },
     "city": {
      "Athens, Georgia": 1,
+     "Avon, Connecticut": 1,
      "Berlin, Connecticut": 1,
      "Bethany, Connecticut": 1,
      "Bloomington, Indiana": 2,
+     "Boston, Massachusetts": 1,
      "Bridgeport, Connecticut": 7,
      "Canberra, Australian Capital Territory": 1,
-     "Closter, New Jersey": 2,
+     "Canterbury, Connecticut": 1,
+     "Closter, New Jersey": 3,
      "Columbus, Ohio": 1,
-     "Delray Beach, Florida": 1,
+     "Demarest, New Jersey": 1,
      "Easton, Connecticut": 2,
-     "Elon, North Carolina": 1,
+     "Elizabethtown, Kentucky": 1,
      "Fairfield, Connecticut": 26,
+     "Farmington, Connecticut": 1,
      "Florence, Tuscany": 1,
-     "Gold Coast, Queensland": 1,
      "Greenwich, Connecticut": 2,
      "Haworth, New Jersey": 1,
      "Hemel Hempstead, England": 2,
@@ -40,30 +43,27 @@
      "New Canaan, Connecticut": 2,
      "New Hyde Park, New York": 1,
      "New York, New York": 4,
-     "Noank, Connecticut": 1,
      "Northborough, Massachusetts": 1,
      "Northvale, New Jersey": 1,
-     "Norwalk, Connecticut": 2,
-     "Perth, Western Australia": 1,
-     "Pickering, Ontario": 1,
+     "Norwalk, Connecticut": 3,
+     "Oldham, England": 1,
+     "Orange, Connecticut": 1,
+     "Oxford, Connecticut": 1,
      "Pleasant Grove, Utah": 1,
      "Randolph, New Jersey": 1,
-     "River Vale, New Jersey": 1,
      "Shelton, Connecticut": 2,
-     "Stamford, Connecticut": 1,
-     "Stratford, Connecticut": 1,
      "Tirana, Tirana County": 1,
      "Trumbull, Connecticut": 4,
-     "Union Park, Florida": 1,
+     "Uxbridge, England": 1,
      "Wallingford, Connecticut": 2,
      "Westport, Connecticut": 3,
      "Wilton, Connecticut": 2,
-     "Worcester, Massachusetts": 1,
+     "Woodbridge, Connecticut": 1,
      "Yonkers, New York": 1
     }
    }
   },
-  "date": "2026-12-27"
+  "date": "2026-12-28"
  },
  "days": {
   "2026-10-29": {
@@ -714,6 +714,17 @@
    "shares": 0,
    "total_interactions": 1,
    "views": 22
+  },
+  "2026-12-27": {
+   "accounts_engaged": 0,
+   "comments": 0,
+   "likes": 0,
+   "profile_links_taps": 0,
+   "reach": 3,
+   "saves": 0,
+   "shares": 0,
+   "total_interactions": 0,
+   "views": 4
   }
  },
  "followers": {
@@ -773,7 +784,8 @@
   "2026-12-24": 110,
   "2026-12-25": 110,
   "2026-12-26": 110,
-  "2026-12-27": 111
+  "2026-12-27": 111,
+  "2026-12-28": 111
  },
  "insights_permission": true,
  "media_count": {
@@ -833,7 +845,8 @@
   "2026-12-24": 71,
   "2026-12-25": 72,
   "2026-12-26": 72,
-  "2026-12-27": 72
+  "2026-12-27": 72,
+  "2026-12-28": 72
  },
- "updated_at": "2026-12-28T01:41:17.434312+00:00"
+ "updated_at": "2026-12-28T07:19:14.953554+00:00"
 }
