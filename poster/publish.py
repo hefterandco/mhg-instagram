@@ -88,10 +88,22 @@ class ApiError(RuntimeError):
         return self.subcode in PERMANENT_SUBCODES
 
 
+def checked_out_sha() -> str:
+    """The commit this run actually checked out. post.yml checks out the newest main, not the commit that
+    triggered the run (GITHUB_SHA), so a queued run can post folders added after its trigger commit:
+    image links must point at the commit that has them."""
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parent, capture_output=True,
+                              text=True, check=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
 def base_url() -> str:
     if PUBLIC_BASE_URL:
         return PUBLIC_BASE_URL.rstrip("/")
-    repo, sha = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_SHA")
+    repo, sha = os.environ.get("GITHUB_REPOSITORY"), checked_out_sha() or os.environ.get("GITHUB_SHA")
     if repo and sha:
         return f"https://raw.githubusercontent.com/{repo}/{sha}"
     raise SystemExit("PUBLIC_BASE_URL is not set and this is not running in GitHub Actions.")
@@ -130,12 +142,18 @@ class NotReadyYet(ApiError):
     """Instagram is still processing the media; try again next run."""
 
 
+class AlreadyPublished(ApiError):
+    """The saved container was already published (an earlier run's publish went through but its reply was lost)."""
+
+
 def wait_until_ready(container_id: str) -> None:
     for _ in range(STATUS_POLL_TRIES):
         info = api("GET", container_id, {"fields": "status_code,status"})
         status = info.get("status_code")
         if status in (None, "FINISHED"):
             return
+        if status == "PUBLISHED":
+            raise AlreadyPublished(f"container {container_id} is already published")
         if status in ("ERROR", "EXPIRED"):
             raise ApiError(f"container {container_id} ended with status {status}: {info.get('status', '')}")
         time.sleep(STATUS_POLL_SECONDS)
@@ -186,7 +204,7 @@ def publish_reel(folder: Path, post: dict, extra: dict) -> str:
         saved.write_text(json.dumps({"id": container, "created_at": dt.datetime.now(dt.timezone.utc).isoformat()}) + "\n")
     try:
         wait_until_ready(container)
-    except NotReadyYet:
+    except (NotReadyYet, AlreadyPublished):
         raise
     except ApiError:
         saved.unlink(missing_ok=True)  # that container is dead; start fresh next time
@@ -209,7 +227,56 @@ def create_container(params: dict) -> str:
         return api("POST", f"{IG_USER_ID}/media", {k: v for k, v in params.items() if k != "location_id"})["id"]
 
 
+def saved_container(folder: Path) -> str | None:
+    """The container an earlier run made for this post, if it is still young enough to use (they expire after 24 h)."""
+    saved = folder / "container.json"
+    if not saved.exists():
+        return None
+    info = json.loads(saved.read_text())
+    age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(info["created_at"])).total_seconds() / 3600
+    return info["id"] if age_h < 23 else None
+
+
+def save_container(folder: Path, container: str) -> None:
+    (folder / "container.json").write_text(json.dumps({"id": container, "created_at": dt.datetime.now(dt.timezone.utc).isoformat()}) + "\n")
+
+
+def find_published(caption: str) -> dict:
+    """After a lost publish reply: the post's media ID and link, matched by caption among the latest posts."""
+    try:
+        recent = api("GET", f"{IG_USER_ID}/media", {"fields": "id,permalink,caption", "limit": "10"}).get("data", [])
+    except ApiError:
+        recent = []
+    for m in recent:
+        if (m.get("caption") or "").strip() == caption.strip():
+            return {"media_id": m["id"], "permalink": m.get("permalink", "")}
+    return {"media_id": "", "permalink": "", "note": "already published; media not matched by caption"}
+
+
+def publish_container(folder: Path, container: str, caption: str) -> dict:
+    """Publishes a ready container once. container.json is kept until the publish is confirmed, so if the reply
+    is lost (timeout) the next run finds the container PUBLISHED and records it instead of posting again."""
+    media_id = api("POST", f"{IG_USER_ID}/media_publish", {"creation_id": container})["id"]
+    (folder / "container.json").unlink(missing_ok=True)
+    return {"media_id": media_id, "permalink": permalink_of(media_id)}
+
+
 def publish(folder: Path, post: dict) -> dict:
+    try:
+        return _publish(folder, post)
+    except AlreadyPublished:
+        (folder / "container.json").unlink(missing_ok=True)
+        print(f"[recovered] {folder.name}: an earlier run already published this; recording it, not posting again")
+        return find_published(post["caption"])
+    except NotReadyYet:
+        raise
+    except ApiError:
+        if not post.get("reel"):  # Instagram answered with an error, so nothing went out: start fresh next time
+            (folder / "container.json").unlink(missing_ok=True)
+        raise
+
+
+def _publish(folder: Path, post: dict) -> dict:
     caption = post["caption"]
     # Optional post.json fields, passed straight through. Carousel children can't take either.
     extra = {}
@@ -223,9 +290,12 @@ def publish(folder: Path, post: dict) -> dict:
         extra["collaborators"] = json.dumps(post["collaborators"][:3])
     if post.get("reel"):
         container = publish_reel(folder, post, extra)
-        media_id = api("POST", f"{IG_USER_ID}/media_publish", {"creation_id": container})["id"]
-        (folder / "container.json").unlink(missing_ok=True)
-        return {"media_id": media_id, "permalink": permalink_of(media_id)}
+        return publish_container(folder, container, caption)
+    container = saved_container(folder)
+    if container:
+        wait_until_ready(container)  # raises AlreadyPublished if an earlier run's publish went through
+        return publish_container(folder, container, caption)
+    (folder / "container.json").unlink(missing_ok=True)
     urls = [f"{base_url()}/queue/{folder.name}/{name}" for name in post["images"]]
     if len(urls) == 1:
         if post.get("alt_text"):
@@ -241,9 +311,9 @@ def publish(folder: Path, post: dict) -> dict:
         container = create_container({
             "media_type": "CAROUSEL", "children": ",".join(children), "caption": caption, **extra,
         })
+    save_container(folder, container)
     wait_until_ready(container)
-    media_id = api("POST", f"{IG_USER_ID}/media_publish", {"creation_id": container})["id"]
-    return {"media_id": media_id, "permalink": permalink_of(media_id)}
+    return publish_container(folder, container, caption)
 
 
 def permalink_of(media_id: str) -> str:
@@ -399,6 +469,12 @@ def main() -> int:
             res = publish(folder, post)
         except NotReadyYet:
             print(f"[processing] {folder.name}: Instagram is still processing the video; will check again next run")
+            continue
+        except (urllib.error.URLError, TimeoutError) as e:
+            # No reply (e.g. a timeout on media_publish). container.json is kept, so the next run checks whether
+            # the post went out before trying again.
+            failures += 1
+            print(f"[error] {folder.name}: no reply from Instagram ({e}) -- will check and retry next run")
             continue
         except ApiError as e:
             failures += 1
