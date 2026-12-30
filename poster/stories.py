@@ -87,10 +87,11 @@ def pick_image(history: list[dict], min_days: float, now: dt.datetime) -> Path |
 
 
 def once_images(history: list[dict]) -> list[Path]:
-    """One-time frames in stories/once/ that haven't been published yet."""
+    """One-time frames in stories/once/ that haven't been published yet. A frame Instagram refused for good
+    ("failed") counts as done too; otherwise it was retried every 15 minutes and blocked the rotation."""
     if not ONCE_DIR.exists():
         return []
-    done = {h["file"] for h in history if h.get("file") and h["status"] == "published"}
+    done = {h["file"] for h in history if h.get("file") and h["status"] in ("published", "failed")}
     return sorted(p for p in ONCE_DIR.iterdir()
                   if p.suffix.lower() in (".jpg", ".jpeg") and f"once/{p.name}" not in done)
 

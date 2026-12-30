@@ -15,4 +15,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: python poster/queue_check.py
-      - run: python -m unittest poster/test_publish.py
+      - run: python -m unittest poster/test_publish.py poster/test_stories.py
